@@ -1,5 +1,6 @@
 import { getUserAiCategorise } from '$lib/server/queries.js';
 import { aiStatus, aiEnabled } from '$lib/server/ai-settings.js';
+import { hasWrapped, wrappedYear } from '$lib/server/wrapped.js';
 
 /** @type {import('./$types').LayoutServerLoad} */
 export function load({ locals }) {
@@ -11,6 +12,8 @@ export function load({ locals }) {
     ? { id: locals.household.id, name: locals.household.name, members: locals.household.members.length }
     : null;
   const view = locals.view ?? 'account';
+  // the year to offer a Wrapped for, only in its December window
+  const wrapped = hasWrapped(user.id) ? wrappedYear() : null;
 
   const aiAvailable = aiEnabled() && getUserAiCategorise(user.id);
   const accounts = locals.accounts;
@@ -20,7 +23,7 @@ export function load({ locals }) {
   // this instance up — everyone else, and an admin who's already configured
   // one or already dismissed this, sees nothing
   const ai = aiStatus();
-  if (user.onboarded_at || !user.is_admin || ai.configured) return { user, aiAvailable, accounts, accountId, hideNumbers, household, view };
+  if (user.onboarded_at || !user.is_admin || ai.configured) return { user, aiAvailable, accounts, accountId, hideNumbers, household, view, wrapped };
 
-  return { user, aiAvailable, accounts, accountId, hideNumbers, household, view, onboarding: { ai } };
+  return { user, aiAvailable, accounts, accountId, hideNumbers, household, view, wrapped, onboarding: { ai } };
 }

@@ -3,8 +3,8 @@
   import Icon from './Icon.svelte';
   import { theme, toggleTheme } from '$lib/theme.svelte.js';
   import { privacy, toggleHideNumbers } from '$lib/privacy.svelte.js';
-  /** @type {{ user: { username: string, is_admin: number } }} */
-  let { user } = $props();
+  /** @type {{ user: { username: string, is_admin: number }, wrapped?: number|null }} */
+  let { user, wrapped = null } = $props();
 
   let open = $state(false);
   let root = $state(null);
@@ -50,6 +50,16 @@
       role="menu"
     >
       <p class="truncate px-3 py-1.5 text-[11px] text-[var(--ink-faint)]">{user.username}</p>
+      {#if wrapped}
+        <a
+          href="/wrapped"
+          role="menuitem"
+          onclick={() => (open = false)}
+          class="flex items-center gap-2.5 px-3 py-2 text-[13px] text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-sunk)]"
+        >
+          <Icon name="calendar" size={15} class="text-[var(--ink-faint)]" /> {wrapped} Wrapped
+        </a>
+      {/if}
       <a
         href="/settings"
         role="menuitem"

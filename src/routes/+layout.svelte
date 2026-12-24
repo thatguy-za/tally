@@ -177,7 +177,7 @@
           </div>
         {/if}
 
-        <UserMenu user={data.user} />
+        <UserMenu user={data.user} wrapped={data.wrapped} />
       </div>
 
       {#if mobileNavOpen}
@@ -219,6 +219,19 @@
     </header>
 
     <InstallHint />
+
+    {#if data.wrapped && current === '/insights'}
+      <div class="mx-auto w-full max-w-5xl px-4 pt-4">
+        <a href="/wrapped" class="flex items-center justify-between gap-3 rounded-[var(--radius)] px-4 py-3 text-white"
+          style="background:linear-gradient(110deg, #0f3d2e, #2b1a4a)">
+          <span class="flex items-center gap-2.5">
+            <Icon name="sparkle" size={16} />
+            <span><b>Your {data.wrapped} Wrapped is ready.</b> <span class="hidden text-white/75 sm:inline">A look back at your year, until 31 December.</span></span>
+          </span>
+          <Icon name="arrowRight" size={16} class="shrink-0" />
+        </a>
+      </div>
+    {/if}
 
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-9">
       {@render children()}
